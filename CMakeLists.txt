@@ -14,8 +14,11 @@ FetchContent_MakeAvailable(ftxui)
 
 add_executable(pmcli
         src/main.cpp
-        src/PSession.cpp
-        src/PSession.h
+        src/session.cpp
+        src/session.h
+        src/utils.h
+        src/session_data.h
+        src/utils.cpp
 )
 target_include_directories(pmcli PRIVATE src)
 target_link_libraries(pmcli
