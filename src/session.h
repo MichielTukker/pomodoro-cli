@@ -8,7 +8,7 @@
 
 #include <string>
 
-#include "session_data.h"
+#include "session_settings.h"
 
 
 static const char* header_txt = R"foo(
@@ -22,22 +22,36 @@ $$ |      \$$$$$$  |$$ | $$ | $$ |\$$$$$$  |\$$$$$$$ |\$$$$$$  |$$ |      \$$$$$
 \__|       \______/ \__| \__| \__| \______/  \_______| \______/ \__|       \______/
 )foo";
 
-class PomodoroSession {
-  public:
-  PomodoroSession(const session_data &data, ftxui::ScreenInteractive& screen): _session_data(data), _screen(screen) {
-    std::ranges::transform(default_sessions, std::back_inserter(standard_sessions),
-                           [](const session_data &session) { return session.to_string(); });
+enum class SESSION_STATUS
+{
+    OFF, WORKING, BREAK
+};
 
-  };
-
-  void run_session(std::string title, ftxui::Color title_color, int duration_minutes);
-  void reset_screen() const;
-  void render_screen();
+class PomodoroSession
+{
+public:
+    PomodoroSession(const session_settings& data, ftxui::ScreenInteractive& screen) : session_settings_(data),
+        _screen(screen)
+    {
+        std::ranges::transform(default_sessions, std::back_inserter(standard_sessions),
+                               [](const session_settings& session) { return session.to_string(); });
+    };
+    void update_session_status();
+    void render_screen();
+    void start();
 
 private:
-  session_data _session_data;
-  ftxui::ScreenInteractive& _screen;
-  std::vector<std::string> standard_sessions;
+    session_settings session_settings_;
+    ftxui::ScreenInteractive& _screen;
+    int timestep_ = 40; //ms
+    int update_interval = 5; //update every n loops
+    SESSION_STATUS session_status = SESSION_STATUS::OFF;
+    double worktime_left_ratio_ = 0.0;
+    double breaktime_left_ratio_ = 0.0;
+    std::chrono::seconds worktime_left_ = std::chrono::seconds::zero();
+    std::chrono::seconds breaktime_left_ = std::chrono::seconds::zero();
+    std::vector<std::string> standard_sessions;
+    std::chrono::time_point<std::chrono::system_clock> session_part_starttime_;
 };
 
 

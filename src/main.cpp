@@ -15,8 +15,8 @@ int main(int argc, char **argv) {
   CLI11_PARSE(app, argc, argv);
 
   auto screen = ftxui::ScreenInteractive::FitComponent();
-
   PomodoroSession session({work_duration, break_duration, "CLI session"}, screen);
+  session.start();
   session.render_screen();
 
   return EXIT_SUCCESS;

@@ -14,59 +14,100 @@
 #include "utils.h"
 
 #include <iostream>
+
+#include "ftxui/component/loop.hpp"
 using namespace ftxui;
 using namespace std::chrono_literals;
 
-std::string session_data::to_string() const {
-  return std::format("{} / {} split", worktime, breaktime);
+
+std::string session_settings::to_string() const
+{
+    return std::format("{} / {} split", worktime, breaktime);
 }
 
-void PomodoroSession::render_screen() {
-  auto start_work = std::chrono::system_clock::now();
-  auto start_break = std::chrono::system_clock::now();
-  auto work_duration = std::chrono::duration_cast<std::chrono::milliseconds>(
-      std::chrono::minutes(_session_data.worktime));
-  auto break_duration = std::chrono::duration_cast<std::chrono::milliseconds>(
-      std::chrono::minutes(_session_data.breaktime));
-  auto logo = Renderer(
-      [] { return paragraph(header_txt) | color(Color::MagentaLight) | bold; });
+void PomodoroSession::update_session_status()
+{
+    auto time_elapsed = std::chrono::duration_cast<std::chrono::seconds>(
+        std::chrono::system_clock::now() - session_part_starttime_);
+    if (session_status == SESSION_STATUS::WORKING)
+    {
+        worktime_left_ = std::chrono::duration_cast<std::chrono::seconds>(
+            session_settings_.work_duration_ - time_elapsed);
+        worktime_left_ratio_ = static_cast<double>(worktime_left_.count()) / static_cast<double>(session_settings_.
+            work_duration_.count());
+        breaktime_left_ = std::chrono::duration_cast<std::chrono::seconds>(session_settings_.break_duration_);
+        breaktime_left_ratio_ = 1.0;
+    }
+    else if (session_status == SESSION_STATUS::BREAK)
+    {
+        breaktime_left_ = std::chrono::duration_cast<std::chrono::seconds>(
+            session_settings_.work_duration_ - time_elapsed);
+        breaktime_left_ratio_ = static_cast<double>(worktime_left_.count()) / static_cast<double>(session_settings_.
+            work_duration_.count());
+        worktime_left_ = std::chrono::seconds::zero();
+        worktime_left_ratio_ = 0.0;
+    }
+    else
+    {
+        worktime_left_ = std::chrono::minutes::zero();
+        breaktime_left_ = std::chrono::minutes::zero();
+        breaktime_left_ratio_ = 1.0;
+        worktime_left_ratio_ = 1.0;
+    }
+    if (worktime_left_ < std::chrono::seconds(1))
+        session_status = SESSION_STATUS::BREAK;
 
-  auto ui_section = Renderer([&]() {
-    std::chrono::milliseconds worktime_elapsed =
-        std::chrono::duration_cast<std::chrono::milliseconds>(
-            std::chrono::system_clock::now() - start_work);
-    float ratio_work = static_cast<float>(worktime_elapsed.count()) /
-                        static_cast<float>(work_duration.count());
-    if (ratio_work < 0.9999)
-      start_break = std::chrono::system_clock::now();
+    if (worktime_left_ < std::chrono::seconds(1) && breaktime_left_ < std::chrono::seconds(1))
+        session_status = SESSION_STATUS::OFF;
+}
 
-    std::chrono::milliseconds breaktime_elapsed =
-        std::chrono::duration_cast<std::chrono::milliseconds>(
-            std::chrono::system_clock::now() - start_break);
+void PomodoroSession::render_screen()
+{
+    auto logo = Renderer(
+        [] { return paragraph(header_txt) | color(Color::MagentaLight) | bold; });
 
-    float ratio_break = static_cast<float>(breaktime_elapsed.count()) /
-                         static_cast<float>(break_duration.count());
+    auto ui_section = Renderer([&]()
+    {
+        return window(
+            text("Pomodoro Session") | bold | color(Color::Blue),
+            hbox({
+                vbox({
+                    filler(),
+                    text(std::format("Work time left: {:%M minutes %S seconds}",
+                                     worktime_left_)),
+                    text(std::format("Break time left: {:%M minutes %S seconds}",
+                                     breaktime_left_))
+                }),
+                separator(),
+                vbox({
+                    hbox({gaugeRight(static_cast<float>(worktime_left_ratio_)) | color(Color::SlateBlue1 )| flex, text("50%")|align_right}) ,
+                    gaugeRight(breaktime_left_ratio_) | color(Color::RoyalBlue1 )| flex_grow
+                }) | size(WIDTH, GREATER_THAN, 20)
+            }));
+    });
 
-    auto remaining_work = std::chrono::duration_cast<std::chrono::minutes>(
-        work_duration - worktime_elapsed);
-    auto remaining_break = std::chrono::duration_cast<std::chrono::minutes>(
-        break_duration - breaktime_elapsed);
+    auto window_content = Container::Vertical({logo, ui_section});
 
-    return window(
-        text("Pomodoro Session") | bold | color(Color::Blue),
-        hbox({vbox({text(std::format("Work time left: {} minutes",
-                                     remaining_work)),
-                    text(std::format("Break time left: {} minutes",
-                                     remaining_break))}),
-              separator(),
-              vbox({gauge(ratio_work) | flex | color(Color::MagentaLight),
-                    gauge(ratio_break) | flex | color(Color::BlueViolet)})}));
-  });
+    // window_content |= CatchEvent([&](Event event) -> bool {
+    //     if (event == Event::Character('q')) {
+    //       _screen.ExitLoopClosure();
+    //       return true;
+    //     }
+    //     return false;
+    // });
 
-  auto window_content = Container::Vertical({logo, ui_section});
+    Loop loop(&_screen, window_content);
+    while (!loop.HasQuitted())
+    {
+        update_session_status();
+        _screen.PostEvent(ftxui::Event::Custom);
+        loop.RunOnce();
+        std::this_thread::sleep_for(std::chrono::milliseconds(timestep_));
+    }
+}
 
-  _screen.Loop(window_content);
-
-  // run_session("Work!", Color::Blue, _session_data.worktime);
-  // run_session("Break!", Color::Green, _session_data.breaktime);
+void PomodoroSession::start()
+{
+    session_part_starttime_ = std::chrono::system_clock::now();
+    session_status = SESSION_STATUS::WORKING;
 }

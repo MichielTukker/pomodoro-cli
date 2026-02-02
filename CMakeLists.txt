@@ -17,7 +17,7 @@ add_executable(pmcli
         src/session.cpp
         src/session.h
         src/utils.h
-        src/session_data.h
+        src/session_settings.h
         src/utils.cpp
 )
 target_include_directories(pmcli PRIVATE src)
