@@ -23,7 +23,7 @@ TEST_CASE("session_settings::to_string returns expected format", "[session_setti
 }
 
 TEST_CASE("default_sessions looks sane", "[session_settings]") {
-    REQUIRE(default_sessions.size() >= 1);
+    REQUIRE(!default_sessions.empty());
 
     for (const auto& s : default_sessions) {
         REQUIRE(s.worktime > 0);

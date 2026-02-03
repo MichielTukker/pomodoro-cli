@@ -41,5 +41,5 @@ TEST_CASE("create_window works with an empty title", "[utils]") {
     REQUIRE(wrapped != nullptr);
 
     auto out = RenderToString(wrapped->Render());
-    REQUIRE(out.find("X") != std::string::npos);
+    REQUIRE(out.find('X') != std::string::npos);
 }
