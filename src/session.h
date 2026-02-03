@@ -7,6 +7,7 @@
 #include "ftxui/component/screen_interactive.hpp"
 
 #include <string>
+#include <utility>
 
 #include "session_settings.h"
 
@@ -30,8 +31,8 @@ enum class SESSION_STATUS
 class PomodoroSession
 {
 public:
-    PomodoroSession(const session_settings& data, ftxui::ScreenInteractive& screen) : session_settings_(data),
-        _screen(screen)
+    PomodoroSession(session_settings data, ftxui::ScreenInteractive& screen) : session_settings_(std::move(data)),
+                                                                               _screen(screen)
     {
         std::ranges::transform(default_sessions, std::back_inserter(standard_sessions),
                                [](const session_settings& session) { return session.to_string(); });

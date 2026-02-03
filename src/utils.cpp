@@ -6,8 +6,10 @@
 #include "ftxui/component/component_base.hpp"
 #include <ftxui/dom/elements.hpp>
 
-ftxui::Component create_window(std::string title, ftxui::Component component) {
-  return ftxui::Renderer(component, [component, title] { //
-    return ftxui::window(ftxui::text(title), component->Render()) | ftxui::flex;
-  });
+ftxui::Component create_window(std::string title, ftxui::Component component)
+{
+    return ftxui::Renderer(component, [component, title]
+    {
+        return ftxui::window(ftxui::text(title), component->Render()) | ftxui::flex;
+    });
 }

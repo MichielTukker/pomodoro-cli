@@ -6,24 +6,26 @@
 #define PMCLI_SESSION_SETTINGS_H
 
 #include <string>
+#include <chrono>
+#include <vector>
 
 struct session_settings
 {
     session_settings(const int worktime, const int breaktime,
-                 const std::string& description)
+                     const std::string& description)
         : worktime(worktime), breaktime(breaktime), description(description)
     {
         work_duration_ = std::chrono::duration_cast<std::chrono::seconds>(
-      std::chrono::minutes(worktime));
+            std::chrono::minutes(worktime));
         break_duration_ = std::chrono::duration_cast<std::chrono::seconds>(
-      std::chrono::minutes(breaktime));
+            std::chrono::minutes(breaktime));
     };
-    std::string to_string() const;
+    [[nodiscard]] std::string to_string() const;
 
     int worktime;
     int breaktime;
-    std::chrono::seconds work_duration_;
-    std::chrono::seconds break_duration_;
+    std::chrono::seconds work_duration_{};
+    std::chrono::seconds break_duration_{};
     std::string description;
 };
 

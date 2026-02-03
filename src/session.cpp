@@ -80,8 +80,11 @@ void PomodoroSession::render_screen()
                 }),
                 separator(),
                 vbox({
-                    hbox({gaugeRight(static_cast<float>(worktime_left_ratio_)) | color(Color::SlateBlue1 )| flex, text("50%")|align_right}) ,
-                    gaugeRight(breaktime_left_ratio_) | color(Color::RoyalBlue1 )| flex_grow
+                    hbox({
+                        gaugeRight(static_cast<float>(worktime_left_ratio_)) | color(Color::SlateBlue1) | flex,
+                        text("50%") | align_right
+                    }),
+                    gaugeRight(breaktime_left_ratio_) | color(Color::RoyalBlue1) | flex_grow
                 }) | size(WIDTH, GREATER_THAN, 20)
             }));
     });
