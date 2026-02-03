@@ -6,7 +6,7 @@
 #include "ftxui/component/component_base.hpp"
 #include <ftxui/dom/elements.hpp>
 
-ftxui::Component create_window(std::string title, ftxui::Component component)
+ftxui::Component create_window(const std::string& title, const ftxui::Component& component)
 {
     return ftxui::Renderer(component, [component, title]
     {

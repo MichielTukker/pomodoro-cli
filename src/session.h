@@ -54,6 +54,7 @@ public:
 #endif
 
 private:
+    void send_notification();
     session_settings session_settings_;
     ftxui::ScreenInteractive& _screen;
     int timestep_ = 40; //ms

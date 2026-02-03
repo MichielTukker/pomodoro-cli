@@ -5,6 +5,7 @@ project(pmcli)
 include(FetchContent)
 
 # Dependencies
+#-----------------------------------
 FetchContent_Declare(ftxui
         GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI
         GIT_TAG v6.1.9  # Replace with a version, tag, or commit hash
@@ -17,7 +18,7 @@ FetchContent_Declare(Catch2
         GIT_TAG v3.5.4
 )
 FetchContent_MakeAvailable(Catch2)
-
+#-----------------------------------
 
 add_library(pmcli_core
         src/session.cpp

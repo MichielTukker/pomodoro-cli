@@ -7,13 +7,14 @@
 
 #include <string>
 #include <chrono>
+#include <utility>
 #include <vector>
 
 struct session_settings
 {
     session_settings(const int worktime, const int breaktime,
-                     const std::string& description)
-        : worktime(worktime), breaktime(breaktime), description(description)
+                     std::string  description)
+        : worktime(worktime), breaktime(breaktime), description(std::move(description))
     {
         work_duration_ = std::chrono::duration_cast<std::chrono::seconds>(
             std::chrono::minutes(worktime));

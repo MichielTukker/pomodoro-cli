@@ -3,14 +3,13 @@
 #include "session.h"
 
 #include <CLI11.hpp>
-#include <iostream>
 
 int main(int argc, char** argv)
 {
     CLI::App app{"Pomodoro timer"};
 
-    int work_duration{3};
-    int break_duration{1};
+    int work_duration{25};
+    int break_duration{5};
     app.add_option("work", work_duration, "Work duration");
     app.add_option("break", break_duration, "Break duration");
     CLI11_PARSE(app, argc, argv);
