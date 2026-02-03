@@ -1,3 +1,3 @@
 # pomodoro-cli
 
-Pomodoro timer in c++
+Pomodoro timer in c++.
