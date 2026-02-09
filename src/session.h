@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "session_settings.h"
+#include "NotificationBase.h"
 
 
 static const char* header_txt = R"foo(
@@ -31,8 +32,8 @@ enum class SESSION_STATUS
 class PomodoroSession
 {
 public:
-    PomodoroSession(session_settings  data, ftxui::ScreenInteractive& screen) : session_settings_(std::move(data)),
-        _screen(screen)
+    PomodoroSession(session_settings  data, ftxui::ScreenInteractive& screen, const NotificationBase& notification) : session_settings_(std::move(data)),
+        _screen(screen), notification_(notification)
     {
         std::ranges::transform(default_sessions, std::back_inserter(standard_sessions),
                                [](const session_settings& session) { return session.to_string(); });
@@ -54,7 +55,7 @@ public:
 #endif
 
 private:
-    void send_notification();
+    void send_notification() const;
     session_settings session_settings_;
     ftxui::ScreenInteractive& _screen;
     int timestep_ = 40; //ms
@@ -66,6 +67,7 @@ private:
     std::chrono::seconds breaktime_left_ = std::chrono::seconds::zero();
     std::vector<std::string> standard_sessions;
     std::chrono::time_point<std::chrono::system_clock> session_part_starttime_;
+    const NotificationBase& notification_;
 };
 
 

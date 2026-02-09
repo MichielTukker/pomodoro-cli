@@ -113,7 +113,7 @@ void PomodoroSession::start()
     breaktime_left_ratio_ = 1.0;
 }
 
-void PomodoroSession::send_notification()
+void PomodoroSession::send_notification() const
 {
-    std::cout << "\a";
+    notification_.play();
 }

@@ -13,6 +13,15 @@ FetchContent_Declare(ftxui
 set(FTXUI_MICROSOFT_TERMINAL_FALLBACK ON)
 FetchContent_MakeAvailable(ftxui)
 
+include(FetchContent)
+FetchContent_Declare(SFML
+        GIT_REPOSITORY https://github.com/SFML/SFML.git
+        GIT_TAG 3.0.2
+        GIT_SHALLOW ON
+        EXCLUDE_FROM_ALL
+        SYSTEM)
+FetchContent_MakeAvailable(SFML)
+
 FetchContent_Declare(Catch2
         GIT_REPOSITORY https://github.com/catchorg/Catch2.git
         GIT_TAG v3.5.4
@@ -26,16 +35,26 @@ add_library(pmcli_core
         src/session_settings.h
         src/utils.cpp
         src/utils.h
+        src/NotificationBase.h
+        src/AudioNotification.cpp
+        src/AudioNotification.h
+        src/BellNotification.h
 )
 target_include_directories(pmcli_core PUBLIC src)
 target_link_libraries(pmcli_core
         PUBLIC ftxui::screen
         PUBLIC ftxui::dom
         PUBLIC ftxui::component
+        PUBLIC SFML::Audio
 )
 
 add_executable(pmcli src/main.cpp)
 target_link_libraries(pmcli PRIVATE pmcli_core)
+
+add_custom_target(copy_assets
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_LIST_DIR}/assets ${CMAKE_CURRENT_BINARY_DIR}/assets
+)
+add_dependencies(pmcli copy_assets)
 
 enable_testing()
 add_executable(pmcli_tests
