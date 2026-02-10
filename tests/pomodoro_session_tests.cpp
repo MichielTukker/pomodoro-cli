@@ -2,12 +2,21 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <chrono>
+
+#include "NotificationBase.h"
 #include "session.h"
+
+//dummy class for fake notification
+class DummyNotification : public NotificationBase
+{
+    void play() const override {}
+};
 
 TEST_CASE("PomodoroSession::start sets status to WORKING", "[PomodoroSession]") {
     auto screen = ftxui::ScreenInteractive::TerminalOutput();
     session_settings settings{1, 1, "test"};
-    PomodoroSession session{settings, screen};
+    const auto notify = DummyNotification();
+    PomodoroSession session{settings, screen, notify};
 
     session.start();
 
@@ -19,7 +28,8 @@ TEST_CASE("update_session_status while WORKING decreases work time left and sets
 
     auto screen = ftxui::ScreenInteractive::TerminalOutput();
     session_settings settings{1, 1, "test"}; // 60s/60s
-    PomodoroSession session{settings, screen};
+    const auto notify = DummyNotification();
+    PomodoroSession session{settings, screen, notify};
     session.start();
 
     session._test_set_status(SESSION_STATUS::WORKING);
@@ -45,7 +55,8 @@ TEST_CASE("WORKING transitions to BREAK when work time is finished", "[PomodoroS
 
     auto screen = ftxui::ScreenInteractive::TerminalOutput();
     session_settings settings{1, 1, "test"};
-    PomodoroSession session{settings, screen};
+    const auto notify = DummyNotification();
+    PomodoroSession session{settings, screen, notify};
 
     session._test_set_status(SESSION_STATUS::WORKING);
     session._test_set_start_time(system_clock::now() - seconds(61)); // exceed 60s work duration
