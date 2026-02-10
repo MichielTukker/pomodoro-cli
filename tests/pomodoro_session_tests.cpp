@@ -70,7 +70,8 @@ TEST_CASE("WORKING transitions to BREAK when work time is finished", "[PomodoroS
 TEST_CASE("OFF resets ratios to 1.0 and time left to zero", "[PomodoroSession]") {
     auto screen = ftxui::ScreenInteractive::TerminalOutput();
     session_settings settings{1, 1, "test"};
-    PomodoroSession session{settings, screen};
+    const auto notify = DummyNotification();
+    PomodoroSession session{settings, screen, notify};
     session.start();
 
     session._test_set_status(SESSION_STATUS::OFF);
