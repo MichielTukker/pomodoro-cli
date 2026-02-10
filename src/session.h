@@ -32,7 +32,8 @@ enum class SESSION_STATUS
 class PomodoroSession
 {
 public:
-    PomodoroSession(session_settings  data, ftxui::ScreenInteractive& screen, const NotificationBase& notification) : session_settings_(std::move(data)),
+    PomodoroSession(session_settings data, ftxui::ScreenInteractive& screen, const NotificationBase& notification) :
+        session_settings_(std::move(data)),
         _screen(screen), notification_(notification)
     {
         std::ranges::transform(default_sessions, std::back_inserter(standard_sessions),
@@ -69,7 +70,6 @@ private:
     std::chrono::time_point<std::chrono::system_clock> session_part_starttime_;
     const NotificationBase& notification_;
 };
-
 
 
 #endif // PMCLI_PSESSION_H

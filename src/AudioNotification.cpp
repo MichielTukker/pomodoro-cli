@@ -25,7 +25,8 @@ void AudioNotification::play() const
     sf::Sound sound(buffer);
     sound.setLooping(false);
     sound.play();
-    while (sound.getStatus() == sf::SoundSource::Status::Playing){
+    while (sound.getStatus() == sf::SoundSource::Status::Playing)
+    {
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }
 }

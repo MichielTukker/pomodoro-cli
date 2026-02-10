@@ -9,17 +9,20 @@
 #include <ftxui/dom/elements.hpp>
 #include <ftxui/screen/screen.hpp>
 
-namespace {
-std::string RenderToString(const ftxui::Element& elem) {
-    // Render an Element to a string without needing an interactive screen/loop.
-    ftxui::Element element = elem;
-    auto screen = ftxui::Screen::Create(ftxui::Dimension::Fit(element));
-    Render(screen, element);
-    return screen.ToString();
-}
+namespace
+{
+    std::string RenderToString(const ftxui::Element& elem)
+    {
+        // Render an Element to a string without needing an interactive screen/loop.
+        ftxui::Element element = elem;
+        auto screen = ftxui::Screen::Create(ftxui::Dimension::Fit(element));
+        Render(screen, element);
+        return screen.ToString();
+    }
 } // namespace
 
-TEST_CASE("create_window returns a renderer component and includes the title in output", "[utils]") {
+TEST_CASE("create_window returns a renderer component and includes the title in output", "[utils]")
+{
     using namespace ftxui;
 
     auto inner = Renderer([] { return text("Inner content"); });
@@ -32,7 +35,8 @@ TEST_CASE("create_window returns a renderer component and includes the title in 
     REQUIRE(out.find("Inner content") != std::string::npos);
 }
 
-TEST_CASE("create_window works with an empty title", "[utils]") {
+TEST_CASE("create_window works with an empty title", "[utils]")
+{
     using namespace ftxui;
 
     auto inner = Renderer([] { return text("X"); });

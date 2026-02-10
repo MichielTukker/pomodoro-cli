@@ -9,10 +9,13 @@
 //dummy class for fake notification
 class DummyNotification : public NotificationBase
 {
-    void play() const override {}
+    void play() const override
+    {
+    }
 };
 
-TEST_CASE("PomodoroSession::start sets status to WORKING", "[PomodoroSession]") {
+TEST_CASE("PomodoroSession::start sets status to WORKING", "[PomodoroSession]")
+{
     auto screen = ftxui::ScreenInteractive::TerminalOutput();
     session_settings settings{1, 1, "test"};
     const auto notify = DummyNotification();
@@ -23,7 +26,8 @@ TEST_CASE("PomodoroSession::start sets status to WORKING", "[PomodoroSession]") 
     REQUIRE(session._test_status() == SESSION_STATUS::WORKING);
 }
 
-TEST_CASE("update_session_status while WORKING decreases work time left and sets break to full", "[PomodoroSession]") {
+TEST_CASE("update_session_status while WORKING decreases work time left and sets break to full", "[PomodoroSession]")
+{
     using namespace std::chrono;
 
     auto screen = ftxui::ScreenInteractive::TerminalOutput();
@@ -47,10 +51,10 @@ TEST_CASE("update_session_status while WORKING decreases work time left and sets
 
     REQUIRE(session._test_break_left() == settings.break_duration_);
     REQUIRE(session._test_break_ratio() == 1.0);
-
 }
 
-TEST_CASE("WORKING transitions to BREAK when work time is finished", "[PomodoroSession]") {
+TEST_CASE("WORKING transitions to BREAK when work time is finished", "[PomodoroSession]")
+{
     using namespace std::chrono;
 
     auto screen = ftxui::ScreenInteractive::TerminalOutput();
@@ -67,7 +71,8 @@ TEST_CASE("WORKING transitions to BREAK when work time is finished", "[PomodoroS
     REQUIRE(session._test_work_left() < seconds(1));
 }
 
-TEST_CASE("OFF resets ratios to 1.0 and time left to zero", "[PomodoroSession]") {
+TEST_CASE("OFF resets ratios to 1.0 and time left to zero", "[PomodoroSession]")
+{
     auto screen = ftxui::ScreenInteractive::TerminalOutput();
     session_settings settings{1, 1, "test"};
     const auto notify = DummyNotification();

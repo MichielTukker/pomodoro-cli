@@ -3,7 +3,5 @@
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/cmake-build-debug-visual-studio/_deps/ftxui-src" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/cmake-build-release-visual-studio/_deps/ftxui-src" vcs="Git" />
   </component>
 </project>
