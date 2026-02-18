@@ -1,10 +1,9 @@
-#include "../cmake-build-release-visual-studio/_deps/ftxui-src/include/ftxui/dom/take_any_args.hpp"
-#include "ftxui/component/screen_interactive.hpp"
-#include "session.h"
-
+#include <ftxui/dom/take_any_args.hpp>
+#include <ftxui/component/screen_interactive.hpp>
 #include <CLI11.hpp>
 
 #include "AudioNotification.h"
+#include "session.h" 
 
 int main(int argc, char** argv)
 {
