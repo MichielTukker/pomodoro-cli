@@ -8,6 +8,7 @@
 #include <ftxui/component/component.hpp>
 #include <string>
 
-ftxui::Component create_window(const std::string& title, const ftxui::Component& component);
+ftxui::Component create_window(const std::string &title,
+                               const ftxui::Component &component);
 
 #endif // PMCLI_UTILS_H

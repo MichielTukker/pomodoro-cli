@@ -8,16 +8,14 @@
 #include "NotificationBase.h"
 #include <SFML/Audio.hpp>
 
-class AudioNotification : public NotificationBase
-{
+class AudioNotification : public NotificationBase {
 public:
-    explicit AudioNotification(const std::string& filename);
-    ~AudioNotification() override = default;
-    void play() const override;
+  explicit AudioNotification(const std::string &filename);
+  ~AudioNotification() override = default;
+  void play() const override;
 
 private:
-    sf::SoundBuffer buffer;
+  sf::SoundBuffer buffer;
 };
 
-
-#endif //PMCLI_AUDIONOTIFICATION_H
+#endif // PMCLI_AUDIONOTIFICATION_H

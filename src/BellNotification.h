@@ -5,16 +5,12 @@
 #ifndef PMCLI_BELLNOTIFICATION_H
 #define PMCLI_BELLNOTIFICATION_H
 
-#include <iostream>
 #include "NotificationBase.h"
+#include <iostream>
 
-class BellNotification : public NotificationBase
-{
+class BellNotification : public NotificationBase {
 public:
-    void play() const override
-    {
-        std::cout << "\a";
-    }
+  void play() const override { std::cout << "\a"; }
 };
 
-#endif //PMCLI_BELLNOTIFICATION_H
+#endif // PMCLI_BELLNOTIFICATION_H
