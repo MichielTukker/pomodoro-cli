@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.30)
 set(CMAKE_CXX_STANDARD 26)
 project(pmcli)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 include(FetchContent)
 
 # Dependencies
