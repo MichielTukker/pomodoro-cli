@@ -8,7 +8,7 @@
 class NotificationBase {
 public:
   virtual ~NotificationBase() = default;
-  virtual void play() const = 0;
+  virtual void play() = 0;
 };
 
 #endif // PMCLI_NOTIFICATIONBASE_H

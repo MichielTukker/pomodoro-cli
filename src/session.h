@@ -28,7 +28,7 @@ enum class SESSION_STATUS { OFF, WORKING, BREAK };
 class PomodoroSession {
 public:
   PomodoroSession(session_settings data, ftxui::ScreenInteractive &screen,
-                  const NotificationBase &notification)
+                  NotificationBase& notification)
       : session_settings_(std::move(data)), _screen(screen),
         notification_(notification) {
     std::ranges::transform(
@@ -55,7 +55,7 @@ public:
 #endif
 
 private:
-  void send_notification() const;
+  void send_notification();
   session_settings session_settings_;
   ftxui::ScreenInteractive &_screen;
   int timestep_ = 40;      // ms
@@ -67,7 +67,7 @@ private:
   std::chrono::seconds breaktime_left_ = std::chrono::seconds::zero();
   std::vector<std::string> standard_sessions;
   std::chrono::time_point<std::chrono::system_clock> session_part_starttime_;
-  const NotificationBase &notification_;
+  NotificationBase& notification_;
 };
 
 #endif // PMCLI_PSESSION_H

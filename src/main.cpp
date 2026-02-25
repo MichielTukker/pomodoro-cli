@@ -15,7 +15,7 @@ int main(int argc, char **argv) {
   CLI11_PARSE(app, argc, argv);
 
   auto screen = ftxui::ScreenInteractive::FitComponent();
-  const auto notification = AudioNotification("assets/sample.wav");
+  auto notification = AudioNotification("assets/sample.wav");
   PomodoroSession session({work_duration, break_duration, "CLI session"},
                           screen, notification);
   session.start();

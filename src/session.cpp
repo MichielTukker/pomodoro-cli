@@ -2,15 +2,15 @@
 // Created by tukker on 29-1-2026.
 //
 
-#include "session.h"
-
 #include <format>
 #include <ftxui/component/component.hpp>
+#include <ftxui/component/loop.hpp>
 #include <ftxui/component/screen_interactive.hpp>
 #include <ftxui/dom/elements.hpp>
 #include <ftxui/screen/color.hpp>
 
-#include "ftxui/component/loop.hpp"
+#include "session.h"
+
 using namespace ftxui;
 using namespace std::chrono_literals;
 
@@ -97,4 +97,4 @@ void PomodoroSession::start() {
   breaktime_left_ratio_ = 1.0;
 }
 
-void PomodoroSession::send_notification() const { notification_.play(); }
+void PomodoroSession::send_notification() { notification_.play(); }
